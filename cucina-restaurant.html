@@ -1,0 +1,501 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Cucina, restaurant à Charaf, près de Hay Izdihar à Marrakech.">
+  <title>Cucina — Charaf, Marrakech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251d;
+      --green: #284735;
+      --cream: #f6f2e9;
+      --paper: #fffdf8;
+      --orange: #c96e43;
+      --muted: #716e64;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(201,110,67,.06), transparent 30%),
+        radial-gradient(ellipse at 92% 76%, rgba(40,71,53,.055), transparent 34%),
+        var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .serif { font-family: var(--serif); font-weight: 400; }
+    .topline { padding: 9px 16px; background: var(--green); color: #f8f3e8; text-align: center; font-size: 12px; letter-spacing: .04em; }
+    .header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgba(23,37,29,.1); background: rgba(255,253,248,.96); backdrop-filter: blur(12px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 25px; letter-spacing: .03em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--orange); border-radius: 50%; color: var(--orange); font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #44483f; font-size: 13px; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta, .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid var(--green); background: var(--green); color: white; font-size: 12px; font-weight: 700; transition: background .2s, color .2s, transform .2s; }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: var(--orange); border-color: var(--orange); }
+    .mobile-menu-shortcut { display: none; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 24px; cursor: pointer; }
+    .hero { position: relative; min-height: 620px; display: flex; align-items: center; overflow: hidden; background: linear-gradient(90deg, rgba(17,29,22,.86), rgba(17,29,22,.4) 57%, rgba(17,29,22,.08)), url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85") center 52% / cover; color: white; }
+    .hero-content { max-width: 620px; padding-block: 86px; }
+    .hero .eyebrow { color: #f0b68f; }
+    .hero h1 { margin: 17px 0; font: 500 clamp(48px, 7vw, 82px)/1.04 var(--serif); letter-spacing: -.035em; }
+    .hero h1 em { color: #f0b68f; font-weight: 400; }
+    .hero p { max-width: 475px; margin: 0 0 28px; color: rgba(255,255,255,.86); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button-light { border-color: white; background: transparent; color: white; }
+    .button-light:hover { background: white; color: var(--ink); border-color: white; }
+    .hero-note { position: absolute; right: 24px; bottom: 24px; color: rgba(255,255,255,.8); font-size: 11px; letter-spacing: .1em; }
+    section { padding-block: 88px; }
+    .intro { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(36px, 8vw, 110px); }
+    .intro-image { position: relative; min-height: 420px; background: url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85") center / cover; }
+    .intro-image:after { position: absolute; right: -14px; bottom: -14px; width: 60%; height: 60%; border: 1px solid var(--orange); content: ""; z-index: -1; }
+    .intro-copy h2, .section-heading h2 { margin: 13px 0 18px; font: 500 clamp(36px, 4.5vw, 56px)/1.1 var(--serif); }
+    .intro-copy p { color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .text-link { display: inline-block; margin-top: 10px; border-bottom: 1px solid var(--orange); padding-bottom: 5px; color: var(--green); font-size: 13px; font-weight: 700; }
+    #histoire { background: linear-gradient(135deg, #fffdf8 0%, #f8f3e9 52%, #fffaf3 100%); }
+    .menu-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(201,110,67,.1), transparent 30%),
+        radial-gradient(ellipse at 88% 82%, rgba(40,71,53,.09), transparent 32%),
+        linear-gradient(135deg, #fbf7ef, #eee6d8);
+    }
+    .menu-section::before, .menu-section::after { position: absolute; z-index: 0; border-radius: 50%; content: ""; pointer-events: none; }
+    .menu-section::before { top: 10%; left: -15%; width: min(44vw, 520px); aspect-ratio: 1; background: radial-gradient(circle, rgba(201,110,67,.18), rgba(201,110,67,.06) 48%, transparent 72%); animation: menu-glow 12s ease-in-out infinite alternate; }
+    .menu-section::after { right: -85px; bottom: 1%; width: 290px; height: 290px; border: 1px solid rgba(40,71,53,.2); box-shadow: inset 0 0 0 18px rgba(40,71,53,.035), 0 0 0 34px rgba(40,71,53,.025); animation: menu-drift 15s ease-in-out infinite alternate; }
+    .menu-section > .wrap { position: relative; z-index: 1; }
+    @keyframes menu-glow { from { transform: translate3d(0,0,0) scale(.94); } to { transform: translate3d(36px,22px,0) scale(1.06); } }
+    @keyframes menu-drift { from { transform: translate3d(0,0,0) rotate(0); } to { transform: translate3d(-24px,-20px,0) rotate(18deg); } }
+    .section-heading { max-width: 640px; margin: 0 auto 38px; text-align: center; }
+    .section-heading p { color: var(--muted); line-height: 1.8; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 24px; }
+    .menu-card { display: flex; width: min(100%, 292px); aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgba(201,110,67,.28); border-radius: 50%; padding: 28px; background: var(--paper); box-shadow: 0 14px 34px rgba(23,37,29,.08); text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
+    .menu-card:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(23,37,29,.14); }
+    .menu-card img { width: 112px; height: 112px; flex: 0 0 auto; border: 4px solid white; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(201,110,67,.55); transition: transform .5s; }
+    .menu-card:hover img { transform: scale(1.04); }
+    .menu-card-copy { max-width: 200px; padding: 13px 0 0; }
+    .menu-card h3 { margin: 0 0 8px; font: 500 25px var(--serif); }
+    .menu-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .menu-note { margin: 23px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .menu-full-link { display: flex; width: fit-content; margin: 22px auto 0; }
+    .visit { display: grid; grid-template-columns: 1fr 1fr; min-height: 430px; background: var(--green); color: white; }
+    .visit-copy { display: flex; flex-direction: column; justify-content: center; padding: 70px max(36px, calc((100vw - 1120px)/2)); padding-right: 9%; }
+    .visit-copy .eyebrow { color: #f0b68f; }
+    .visit h2 { margin: 12px 0 16px; font: 500 clamp(36px, 4vw, 51px)/1.1 var(--serif); }
+    .visit p { max-width: 450px; color: rgba(255,255,255,.8); line-height: 1.8; }
+    .landmark { margin: 10px 0 24px; padding-left: 15px; border-left: 2px solid #e6a47e; font-size: 14px; line-height: 1.7; }
+    .visit .button { align-self: flex-start; border-color: #f0b68f; background: #f0b68f; color: var(--ink); }
+    .visit .button:hover { border-color: white; background: white; }
+    .map-panel { position: relative; min-height: 430px; background: #e8e4da; }
+    .map-frame { display: block; width: 100%; height: 100%; min-height: 430px; border: 0; }
+    .map-fallback { position: absolute; right: 12px; bottom: 12px; padding: 10px 13px; border: 1px solid rgba(23,37,29,.18); border-radius: 4px; background: var(--paper); color: var(--green); font-size: 12px; font-weight: 700; box-shadow: 0 2px 8px rgba(23,37,29,.15); }
+    .map-fallback:hover { background: var(--green); color: white; }
+    .contact-details { margin: 20px 0 24px; color: rgba(255,255,255,.9); font-size: 14px; line-height: 1.9; }
+    .contact-details a { border-bottom: 1px solid rgba(255,255,255,.55); }
+    .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .visit .route-note { margin: 12px 0 0; font-size: 11px; }
+    .footer { padding: 28px 0; background: #122019; color: rgba(255,255,255,.7); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
+    .footer-brand { color: white; font: 21px var(--serif); }
+    .language-switcher { display: inline-flex; align-items: center; gap: 8px; }
+    .language-button { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(23,37,29,.28); border-radius: 50%; background: var(--paper); color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; animation: language-float 3.2s ease-in-out infinite; transition: background .2s, color .2s, transform .2s; }
+    .language-button:nth-child(2) { animation-delay: .35s; }
+    .language-button:nth-child(3) { animation-delay: .7s; }
+    .language-button:hover, .language-button:focus-visible { animation-play-state: paused; transform: translateY(-4px) scale(1.08); }
+    .language-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .footer .language-button { border-color: rgba(255,255,255,.55); background: transparent; color: white; }
+    .footer .language-button[aria-pressed="true"] { border-color: #f0b68f; background: #f0b68f; color: var(--ink); }
+    @keyframes language-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+    html[dir="rtl"] body { font-family: "Noto Sans Arabic", var(--sans); }
+    html[dir="rtl"] .hero { background-image: linear-gradient(270deg, rgba(17,29,22,.86), rgba(17,29,22,.4) 57%, rgba(17,29,22,.08)), url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85"); }
+    html[dir="rtl"] .hero-note { right: auto; left: 24px; }
+    html[dir="rtl"] .intro-image:after { right: auto; left: -14px; }
+    html[dir="rtl"] .landmark { padding-right: 15px; padding-left: 0; border-right: 2px solid #e6a47e; border-left: 0; }
+    html[dir="rtl"] .visit-copy { padding-right: max(36px, calc((100vw - 1120px)/2)); padding-left: 9%; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { min-height: 68px; gap: 8px; flex-wrap: wrap; }
+      .brand { gap: 7px; font-size: 21px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .mobile-menu-shortcut { display: inline-flex; align-items: center; gap: 5px; padding: 7px 9px; border: 1px solid rgba(201,110,67,.5); border-radius: 999px; color: var(--green); font-size: 11px; font-weight: 700; white-space: nowrap; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 18px; border-bottom: 1px solid rgba(23,37,29,.1); background: var(--paper); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 4px; }
+      .nav-cta { display: none; }
+      .language-switcher { gap: 4px; }
+      .language-button { width: 30px; height: 30px; font-size: 10px; }
+      .hero { min-height: 590px; background-position: 58% center; }
+      .hero-content { padding-block: 70px; }
+      .hero p { font-size: 14px; }
+      section { padding-block: 66px; }
+      .intro, .visit { grid-template-columns: 1fr; }
+      .intro-image { min-height: 300px; margin-right: 8px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 14px; }
+      .menu-card { width: min(82vw, 292px); padding: 26px; }
+      .menu-card img { width: 108px; height: 108px; min-height: 0; }
+      .menu-card-copy { padding: 12px 0 0; }
+      .menu-card h3 { font-size: 22px; }
+      .visit-copy { padding: 62px max(18px, calc((100vw - 560px)/2)); }
+      html[dir="rtl"] .visit-copy { padding-right: max(18px, calc((100vw - 560px)/2)); padding-left: max(18px, calc((100vw - 560px)/2)); }
+      .map-panel, .map-frame { min-height: 310px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .menu-section::before, .menu-section::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" data-i18n="topline">Cucina · Charaf, Marrakech</div>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="Cucina, accueil"><span class="brand-mark">C</span><span>Cucina</span></a>
+      <a class="mobile-menu-shortcut" href="menu.html"><span data-i18n="nav_menu">La carte</span><span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" data-i18n-aria-label="menu_toggle" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria-label="navigation">
+        <a href="#histoire" data-i18n="nav_story">Notre esprit</a>
+        <a href="menu.html" data-i18n="nav_menu">La carte</a>
+        <a href="#visite" data-i18n="nav_location">Nous trouver</a>
+      </nav>
+      <a class="nav-cta" href="#visite"><span data-i18n="nav_location">Nous trouver</span> <span aria-hidden="true">↗</span></a>
+      <div class="language-switcher" role="group" aria-label="Langue" data-i18n-aria-label="language_label">
+        <button class="language-button" type="button" data-language="fr" aria-label="Français" aria-pressed="true">FR</button>
+        <button class="language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        <button class="language-button" type="button" data-language="ar" aria-label="العربية" aria-pressed="false">ع</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-content">
+        <span class="eyebrow" data-i18n="hero_eyebrow">Authentic Italian Taste · Marrakech</span>
+        <h1 class="serif">CUCINA<br><em data-i18n="hero_tagline">Made with love.</em></h1>
+        <p data-i18n="hero_intro">Fresh, delicious, made with love. Retrouvez Cucina dans le quartier Charaf à Marrakech.</p>
+        <div class="hero-actions">
+          <a class="button" href="#carte"><span data-i18n="hero_menu_link">Découvrir notre cuisine</span> <span aria-hidden="true">↓</span></a>
+          <a class="button button-light" href="#visite" data-i18n="hero_location_link">Voir l’emplacement</a>
+        </div>
+      </div>
+      <span class="hero-note" data-i18n="hero_note">CHARAF · MARRAKECH</span>
+    </section>
+
+    <section id="histoire">
+      <div class="wrap intro">
+        <div class="intro-image" role="img" aria-label="Salle accueillante d'un restaurant" data-i18n-aria-label="restaurant_photo"></div>
+        <div class="intro-copy">
+          <span class="eyebrow" data-i18n="story_eyebrow">L’esprit Cucina</span>
+          <h2><span data-i18n="story_heading_a">De bons plats,</span><br><span data-i18n="story_heading_b">des moments à savourer.</span></h2>
+          <p data-i18n="story_body">Chez Cucina, on se retrouve autour d’une cuisine généreuse et d’une ambiance conviviale. Que ce soit pour un déjeuner, un dîner ou une pause, prenez le temps de vous sentir comme chez vous.</p>
+          <p data-i18n="story_location">Une adresse de quartier à Charaf, au cœur de Marrakech.</p>
+          <a class="text-link" href="#visite"><span data-i18n="story_link">Retrouvez-nous à Marrakech</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="carte">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="menu_eyebrow">À table</span>
+          <h2 data-i18n="menu_heading">La cuisine Cucina, tout simplement.</h2>
+          <p data-i18n="menu_intro">Une cuisine à partager, préparée avec soin et à savourer dans une atmosphère détendue.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <img src="cucina-assets/signature-dish.png" alt="Plat préparé par Cucina" data-i18n-alt="cucina_dish_photo" loading="lazy">
+            <div class="menu-card-copy">
+              <h3 data-i18n="dish_one_title">Paella aux fruits de mer</h3>
+              <p data-i18n="dish_one_description">Photo réelle du plat fournie par vous.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="cucina-assets/cucina-dish.png" alt="Une assiette préparée par Cucina" data-i18n-alt="cucina_dish_second_photo" loading="lazy">
+            <div class="menu-card-copy">
+              <h3 data-i18n="dish_two_title">Paella — autre vue</h3>
+              <p data-i18n="dish_two_description">Deuxième photo réelle du même plat.</p>
+            </div>
+          </article>
+        </div>
+        <p class="menu-note" data-i18n="menu_note">Retrouvez tous les plats et leurs prix sur notre carte complète.</p>
+        <a class="button menu-full-link" href="menu.html"><span data-i18n="full_menu_link">Consulter la carte complète</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="visit" id="visite">
+      <div class="visit-copy">
+        <span class="eyebrow" data-i18n="visit_eyebrow">À bientôt chez Cucina</span>
+        <h2 data-i18n="visit_heading">On se retrouve à Charaf ?</h2>
+        <p data-i18n="visit_intro">Nous sommes à Charaf, Marrakech.</p>
+        <div class="landmark"><strong data-i18n="address_label">Adresse :</strong> <span data-i18n="address_value">Charaf, Marrakech</span> · <strong data-i18n="gps_label">GPS :</strong> 31.6721564, -8.0221779.</div>
+        <div class="contact-details">
+          <div><strong data-i18n="phone_label">Téléphone :</strong> <a href="tel:+212690809093">06 90 80 90 93</a></div>
+          <div><strong data-i18n="hours_label">Horaires :</strong> <span data-i18n="hours_value">12:00 – 00:00</span></div>
+          <div><strong data-i18n="email_label">E-mail :</strong> <a href="mailto:badar.an55ko@gmail.com">badar.an55ko@gmail.com</a></div>
+        </div>
+        <div class="visit-actions">
+          <a class="button" href="tel:+212690809093"><span data-i18n="call_button">Appeler Cucina</span> <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=31.6721564%2C-8.0221779" target="_blank" rel="noopener noreferrer"><span data-i18n="directions_button">Voir l’emplacement sur Google Maps</span> <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=31.6721564%2C-8.0221779" target="_blank" rel="noopener noreferrer"><span data-i18n="route_button">Tracer un itinéraire vers Cucina</span> <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="route-note" data-i18n="route_note">Google Maps utilise votre position si vous l’autorisez, ou vous permet de choisir le point de départ.</p>
+      </div>
+      <div class="map-panel">
+        <iframe class="map-frame" title="Localisation de Cucina à Charaf, Marrakech" data-i18n-title="map_title" src="https://www.openstreetmap.org/export/embed.html?bbox=-8.032178%2C31.662156%2C-8.012178%2C31.682156&amp;layer=mapnik&amp;marker=31.6721564%2C-8.0221779" loading="eager" allowfullscreen></iframe>
+        <a class="map-fallback" href="https://www.google.com/maps/search/?api=1&amp;query=31.6721564%2C-8.0221779" target="_blank" rel="noopener noreferrer" data-i18n="map_fallback">Ouvrir la carte dans Google Maps ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">Cucina</span>
+      <span data-i18n="footer_location">Charaf · Marrakech, Maroc</span>
+      <a href="https://www.instagram.com/cuci__na1/" target="_blank" rel="noopener noreferrer" aria-label="Suivre Cucina sur Instagram" data-i18n-aria-label="instagram_aria"><span data-i18n="instagram_link">Instagram · @cuci__na1</span> ↗</a>
+      <div class="language-switcher" role="group" aria-label="Langue" data-i18n-aria-label="language_label">
+        <button class="language-button" type="button" data-language="fr" aria-label="Français" aria-pressed="true">FR</button>
+        <button class="language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        <button class="language-button" type="button" data-language="ar" aria-label="العربية" aria-pressed="false">ع</button>
+      </div>
+      <span>© <span id="year"></span> Cucina</span>
+    </div>
+  </footer>
+  <script>
+    const translations = {
+      fr: {
+        title: "Cucina — Charaf, Marrakech",
+        description: "Cucina, restaurant à Charaf, près de Hay Izdihar à Marrakech.",
+        topline: "Cucina · Charaf, Marrakech",
+        menu_toggle: "Ouvrir le menu",
+        menu_close: "Fermer le menu",
+        navigation: "Navigation principale",
+        language_label: "Langue",
+        nav_story: "Notre esprit",
+        nav_menu: "La carte",
+        nav_location: "Nous trouver",
+        hero_eyebrow: "Authentic Italian Taste · Marrakech",
+        hero_tagline: "Made with love.",
+        hero_intro: "Fresh, delicious, made with love. Retrouvez Cucina dans le quartier Charaf à Marrakech.",
+        hero_menu_link: "Découvrir notre cuisine",
+        hero_location_link: "Voir l’emplacement",
+        hero_note: "CHARAF · MARRAKECH",
+        restaurant_photo: "Salle accueillante d'un restaurant",
+        story_eyebrow: "L’esprit Cucina",
+        story_heading_a: "De bons plats,",
+        story_heading_b: "des moments à savourer.",
+        story_body: "Chez Cucina, on se retrouve autour d’une cuisine généreuse et d’une ambiance conviviale. Que ce soit pour un déjeuner, un dîner ou une pause, prenez le temps de vous sentir comme chez vous.",
+        story_location: "Une adresse de quartier à Charaf, au cœur de Marrakech.",
+        story_link: "Retrouvez-nous à Marrakech",
+        menu_eyebrow: "À table",
+        menu_heading: "La cuisine Cucina, tout simplement.",
+        menu_intro: "Une cuisine à partager, préparée avec soin et à savourer dans une atmosphère détendue.",
+        cucina_dish_photo: "Plat préparé par Cucina",
+        dish_one_title: "Paella aux fruits de mer",
+        dish_one_description: "Photo réelle du plat fournie par vous.",
+        cucina_dish_second_photo: "Une assiette préparée par Cucina",
+        dish_two_title: "Paella — autre vue",
+        dish_two_description: "Deuxième photo réelle du même plat.",
+        menu_note: "Retrouvez tous les plats et leurs prix sur notre carte complète.",
+        full_menu_link: "Consulter la carte complète",
+        visit_eyebrow: "À bientôt chez Cucina",
+        visit_heading: "On se retrouve à Charaf ?",
+        visit_intro: "Nous sommes à Charaf, Marrakech.",
+        address_label: "Adresse :",
+        address_value: "Charaf, Marrakech",
+        gps_label: "GPS :",
+        phone_label: "Téléphone :",
+        hours_label: "Horaires :",
+        hours_value: "12:00 – 00:00",
+        email_label: "E-mail :",
+        call_button: "Appeler Cucina",
+        directions_button: "Voir l’emplacement sur Google Maps",
+        route_button: "Tracer un itinéraire vers Cucina",
+        route_note: "Google Maps utilise votre position si vous l’autorisez, ou vous permet de choisir le point de départ.",
+        map_title: "Localisation de Cucina à Charaf, Marrakech",
+        map_fallback: "Ouvrir la carte dans Google Maps ↗",
+        footer_location: "Charaf · Marrakech, Maroc",
+        instagram_aria: "Suivre Cucina sur Instagram",
+        instagram_link: "Instagram · @cuci__na1"
+      },
+      en: {
+        title: "Cucina — Charaf, Marrakech",
+        description: "Cucina restaurant in Charaf, near Hay Izdihar in Marrakech.",
+        topline: "Cucina · Charaf, Marrakech",
+        menu_toggle: "Open menu",
+        menu_close: "Close menu",
+        navigation: "Main navigation",
+        language_label: "Language",
+        nav_story: "Our story",
+        nav_menu: "Menu",
+        nav_location: "Find us",
+        hero_eyebrow: "Authentic Italian Taste · Marrakech",
+        hero_tagline: "Made with love.",
+        hero_intro: "Fresh, delicious, made with love. Visit Cucina in the Charaf neighbourhood of Marrakech.",
+        hero_menu_link: "Discover our food",
+        hero_location_link: "View location",
+        hero_note: "CHARAF · MARRAKECH",
+        restaurant_photo: "Welcoming restaurant interior",
+        story_eyebrow: "The Cucina spirit",
+        story_heading_a: "Good food,",
+        story_heading_b: "moments to savour.",
+        story_body: "Cucina is a place to gather over generous food and a warm atmosphere. Whether you are here for lunch, dinner or a break, make yourself at home.",
+        story_location: "A neighbourhood spot in Charaf, in the heart of Marrakech.",
+        story_link: "Visit us in Marrakech",
+        menu_eyebrow: "At the table",
+        menu_heading: "Cucina cooking, simply.",
+        menu_intro: "Food to share, carefully prepared and enjoyed in a relaxed setting.",
+        cucina_dish_photo: "A dish prepared by Cucina",
+        dish_one_title: "Seafood paella",
+        dish_one_description: "Real dish photo supplied by you.",
+        cucina_dish_second_photo: "A plate prepared by Cucina",
+        dish_two_title: "Paella — another view",
+        dish_two_description: "A second real photo of the same dish.",
+        menu_note: "See all dishes and prices on our full menu page.",
+        full_menu_link: "View the full menu",
+        visit_eyebrow: "See you at Cucina",
+        visit_heading: "Meet us in Charaf?",
+        visit_intro: "Find us in Charaf, Marrakech.",
+        address_label: "Address:",
+        address_value: "Charaf, Marrakech",
+        gps_label: "GPS:",
+        phone_label: "Phone:",
+        hours_label: "Opening hours:",
+        hours_value: "12:00 PM – 12:00 AM",
+        email_label: "Email:",
+        call_button: "Call Cucina",
+        directions_button: "View location on Google Maps",
+        route_button: "Get directions to Cucina",
+        route_note: "Google Maps can use your location if you allow it, or let you choose a starting point.",
+        map_title: "Cucina location in Charaf, Marrakech",
+        map_fallback: "Open the map in Google Maps ↗",
+        footer_location: "Charaf · Marrakech, Morocco",
+        instagram_aria: "Follow Cucina on Instagram",
+        instagram_link: "Instagram · @cuci__na1"
+      },
+      ar: {
+        title: "كوتشينا — الشرف، مراكش",
+        description: "مطعم كوتشينا في حي الشرف، مراكش.",
+        topline: "كوتشينا · الشرف، مراكش",
+        menu_toggle: "افتح القائمة",
+        menu_close: "أغلق القائمة",
+        navigation: "القائمة الرئيسية",
+        language_label: "اللغة",
+        nav_story: "قصتنا",
+        nav_menu: "قائمة الطعام",
+        nav_location: "موقعنا",
+        hero_eyebrow: "مذاق إيطالي أصيل · مراكش",
+        hero_tagline: "صُنع بكل حب.",
+        hero_intro: "طازج، شهي، ومُحضّر بكل حب. زوروا كوتشينا في حي الشرف بمراكش.",
+        hero_menu_link: "اكتشفوا أطباقنا",
+        hero_location_link: "شاهدوا موقعنا",
+        hero_note: "الشرف · مراكش",
+        restaurant_photo: "قاعة مطعم ترحيبية",
+        story_eyebrow: "روح كوتشينا",
+        story_heading_a: "أطباق لذيذة،",
+        story_heading_b: "ولحظات تستحق الاستمتاع.",
+        story_body: "كوتشينا مكان للقاء والاستمتاع بأطباق شهية وأجواء دافئة. سواء جئتم للغداء أو العشاء أو للاستراحة، اعتبروا المكان بيتكم.",
+        story_location: "وجهة في حي الشرف، في قلب مراكش.",
+        story_link: "زورونا في مراكش",
+        menu_eyebrow: "على المائدة",
+        menu_heading: "مطبخ كوتشينا، ببساطة.",
+        menu_intro: "أطباق للمشاركة، تُحضّر بعناية وتُستمتع بها في أجواء مريحة.",
+        cucina_dish_photo: "طبق من إعداد كوتشينا",
+        dish_one_title: "باييّا بالمأكولات البحرية",
+        dish_one_description: "صورة حقيقية للطبق أرسلتها أنت.",
+        cucina_dish_second_photo: "طبق مُحضّر في كوتشينا",
+        dish_two_title: "باييّا — صورة أخرى",
+        dish_two_description: "صورة حقيقية ثانية للطبق نفسه.",
+        menu_note: "اكتشفوا جميع الأطباق والأسعار في قائمة الطعام الكاملة.",
+        full_menu_link: "عرض قائمة الطعام الكاملة",
+        visit_eyebrow: "نلقاكم في كوتشينا",
+        visit_heading: "موعدنا في الشرف؟",
+        visit_intro: "تجدوننا في حي الشرف، مراكش.",
+        address_label: "العنوان:",
+        address_value: "الشرف، مراكش",
+        gps_label: "الموقع:",
+        phone_label: "الهاتف:",
+        hours_label: "ساعات العمل:",
+        hours_value: "12:00 ظهراً – 12:00 ليلاً",
+        email_label: "البريد الإلكتروني:",
+        call_button: "اتصلوا بكوتشينا",
+        directions_button: "شاهدوا الموقع على خرائط Google",
+        route_button: "الاتجاهات إلى كوتشينا",
+        route_note: "تستخدم خرائط Google موقعكم إذا سمحتم بذلك، أو تتيح لكم اختيار نقطة الانطلاق.",
+        map_title: "موقع كوتشينا في الشرف، مراكش",
+        map_fallback: "افتحوا الموقع في خرائط Google ↗",
+        footer_location: "الشرف · مراكش، المغرب",
+        instagram_aria: "تابعوا كوتشينا على إنستغرام",
+        instagram_link: "إنستغرام · @cuci__na1"
+      }
+    };
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const languageButtons = document.querySelectorAll(".language-button");
+    let currentLanguage = "fr";
+
+    function setLanguage(language) {
+      const messages = translations[language];
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+      document.title = messages.title;
+      document.querySelector('meta[name="description"]').setAttribute("content", messages.description);
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = messages[element.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        element.setAttribute("aria-label", messages[element.dataset.i18nAriaLabel]);
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.setAttribute("alt", messages[element.dataset.i18nAlt]);
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+        element.setAttribute("title", messages[element.dataset.i18nTitle]);
+      });
+      languageButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", translations[currentLanguage][isOpen ? "menu_close" : "menu_toggle"]);
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    setLanguage(currentLanguage);
+  </script>
+</body>
+</html>

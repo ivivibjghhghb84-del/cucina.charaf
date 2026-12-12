@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Carte détaillée de Cucina à Charaf, Marrakech : plats, ingrédients et prix.">
+  <title>La carte — Cucina, Marrakech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17251d;
+      --green: #284735;
+      --cream: #f6f2e9;
+      --paper: #fffdf8;
+      --orange: #c96e43;
+      --muted: #716e64;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .topline { padding: 9px 16px; background: var(--green); color: #f8f3e8; text-align: center; font-size: 12px; }
+    .header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid rgba(23,37,29,.1); background: rgba(255,253,248,.96); backdrop-filter: blur(12px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 25px var(--serif); }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--orange); border-radius: 50%; color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: #44483f; font-size: 13px; }
+    .nav-links a:hover { color: var(--orange); }
+    .language-switcher { display: inline-flex; gap: 7px; }
+    .language-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(23,37,29,.25); border-radius: 50%; background: var(--paper); color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .language-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .hero { padding: 68px 0 62px; background: linear-gradient(120deg, #17251d, #284735 68%, #49614c); color: white; }
+    .hero .wrap { text-align: center; }
+    .hero .eyebrow { color: #f0b68f; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    .hero h1 { margin: 12px 0; font-size: clamp(42px, 6vw, 68px); line-height: 1.05; }
+    .hero p { max-width: 660px; margin: 0 auto; color: rgba(255,255,255,.82); line-height: 1.8; }
+    .category-nav { display: flex; gap: 8px; margin: 20px 0 8px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: thin; }
+    .category-nav a { flex: 0 0 auto; padding: 8px 12px; border: 1px solid rgba(40,71,53,.2); border-radius: 999px; background: white; color: var(--green); font-size: 12px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+    .category-nav a:hover, .category-nav a:focus-visible { border-color: var(--green); background: var(--green); color: white; }
+    .menu-content { padding: 10px 0 82px; }
+    .category { padding-top: 35px; scroll-margin-top: 118px; }
+    .category-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(23,37,29,.13); }
+    .category-heading h2 { margin: 0; font-size: 30px; }
+    .category-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .dish-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .dish-card { overflow: hidden; border: 1px solid rgba(23,37,29,.08); border-radius: 14px; background: white; box-shadow: 0 8px 22px rgba(23,37,29,.055); transition: transform .25s ease, box-shadow .25s ease; }
+    .dish-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(23,37,29,.11); }
+    .dish-photo { position: relative; }
+    .dish-photo img { width: 100%; height: 165px; object-fit: cover; }
+    .photo-caption { position: absolute; right: 9px; bottom: 9px; padding: 5px 8px; border-radius: 999px; background: rgba(23,37,29,.82); color: white; font-size: 10px; }
+    .dish-copy { padding: 15px 16px 17px; }
+    .dish-card.no-photo .dish-copy { padding: 20px; }
+    .dish-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .dish-title-row h3 { margin: 0; font-size: 20px; line-height: 1.25; }
+    .price { flex: 0 0 auto; color: var(--orange); font-size: 14px; font-weight: 700; }
+    .dish-copy p { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .extra-list { margin-top: 18px; padding: 17px 19px; border-left: 3px solid var(--orange); background: var(--cream); color: #555248; font-size: 13px; line-height: 1.8; }
+    .extra-list strong { color: var(--ink); }
+    .footer { padding: 24px 0; background: #122019; color: rgba(255,255,255,.75); font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-brand { color: white; font: 21px var(--serif); }
+    .footer a { color: #f0b68f; }
+    @media (max-width: 800px) {
+      .nav { min-height: 66px; gap: 12px; }
+      .brand { font-size: 21px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .nav-links { gap: 12px; font-size: 12px; }
+      .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .dish-photo img { height: 145px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, 460px); }
+      .nav { flex-wrap: wrap; padding: 10px 0; }
+      .nav-links { order: 3; width: 100%; justify-content: center; }
+      .language-switcher { margin-left: auto; }
+      .language-button { width: 33px; height: 33px; }
+      .hero { padding: 52px 0 46px; }
+      .category-heading h2 { font-size: 25px; }
+      .category-heading p { max-width: 46%; text-align: right; }
+      .dish-grid { grid-template-columns: 1fr; }
+      .dish-card { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; min-height: 130px; }
+      .dish-photo, .dish-photo img { width: 118px; height: 100%; min-height: 130px; }
+      .dish-photo img { object-fit: cover; }
+      .photo-caption { right: 4px; bottom: 5px; max-width: 108px; padding: 4px 6px; font-size: 9px; }
+      .dish-copy { padding: 12px; }
+      .dish-card.no-photo { display: block; min-height: 0; }
+      .dish-card.no-photo .dish-copy { padding: 16px; }
+      .dish-title-row h3 { font-size: 18px; }
+      .price { font-size: 12px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" data-i18n="topline">Cucina · Charaf, Marrakech</div>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="cucina-restaurant.html"><span class="brand-mark">C</span><span>Cucina</span></a>
+      <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria-label="nav_aria">
+        <a href="cucina-restaurant.html" data-i18n="nav_home">Accueil</a>
+        <a href="#menu" data-i18n="nav_menu">La carte</a>
+        <a href="cucina-restaurant.html#visite" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="language-switcher" role="group" aria-label="Langue" data-i18n-aria-label="language_label">
+        <button class="language-button" type="button" data-language="fr" aria-label="Français" aria-pressed="true">FR</button>
+        <button class="language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        <button class="language-button" type="button" data-language="ar" aria-label="العربية" aria-pressed="false">ع</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="menu">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="hero_eyebrow">Cucina · Charaf, Marrakech</span>
+        <h1 data-i18n="hero_title">Notre carte</h1>
+        <p data-i18n="hero_intro">Découvrez les plats, ingrédients et prix de la carte Cucina.</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <nav class="category-nav" id="category-nav" aria-label="Catégories de la carte" data-i18n-aria-label="categories_label"></nav>
+      <div class="menu-content" id="menu-content"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">Cucina</span>
+      <span data-i18n="footer_location">Charaf · Marrakech, Maroc</span>
+      <a href="cucina-restaurant.html" data-i18n="footer_home">Retour au site</a>
+      <span>© <span id="year"></span> Cucina</span>
+    </div>
+  </footer>
+
+  <script>
+    const text = {
+      fr: {
+        title: "La carte — Cucina, Marrakech",
+        description: "Carte détaillée de Cucina à Charaf, Marrakech : plats, ingrédients et prix.",
+        topline: "Cucina · Charaf, Marrakech",
+        nav_aria: "Navigation principale",
+        categories_label: "Catégories de la carte",
+        language_label: "Langue",
+        nav_home: "Accueil",
+        nav_menu: "La carte",
+        nav_contact: "Contact",
+        hero_eyebrow: "Cucina · Charaf, Marrakech",
+        hero_title: "Notre carte",
+        hero_intro: "Découvrez les plats, ingrédients et prix de la carte Cucina.",
+        footer_location: "Charaf · Marrakech, Maroc",
+        footer_home: "Retour au site",
+        confirm_price: "Prix à confirmer",
+        photo_caption: "Photo réelle Cucina",
+        groups: {
+          pasta: "Pâtes",
+          starters_small: "Amuse-bouche",
+          starters: "Entrées",
+          hot: "Plats chauds",
+          sides: "Garnitures",
+          sandwich: "Panini / Sandwich",
+          tacos: "Tacos",
+          burgers: "Burgers",
+          waffles: "Waffles",
+          smoothies: "Smoothies",
+          desserts: "Desserts",
+          icecream: "Glaces",
+          moroccan: "Menu marocain"
+        },
+        pasta_note: "Spaghetti · Tagliatelle · Penne · Fusilli",
+        sides_note: "Deux garnitures au choix : riz pilaf, légumes sautés, pommes de terre, pâtes à la crème, caviar d’aubergine, frites ou bouquet de salade — 10 DH.",
+      },
+      en: {
+        title: "Menu — Cucina, Marrakech",
+        description: "Cucina menu in Charaf, Marrakech: dishes, ingredients and prices.",
+        topline: "Cucina · Charaf, Marrakech",
+        nav_aria: "Main navigation",
+        categories_label: "Menu categories",
+        language_label: "Language",
+        nav_home: "Home",
+        nav_menu: "Menu",
+        nav_contact: "Contact",
+        hero_eyebrow: "Cucina · Charaf, Marrakech",
+        hero_title: "Our menu",
+        hero_intro: "Explore the dishes, ingredients and prices on Cucina’s menu.",
+        footer_location: "Charaf · Marrakech, Morocco",
+        footer_home: "Back to the website",
+        confirm_price: "Price to confirm",
+        photo_caption: "Real Cucina photo",
+        groups: {
+          pasta: "Pasta",
+          starters_small: "Starters",
+          starters: "Starters",
+          hot: "Hot dishes",
+          sides: "Side dishes",
+          sandwich: "Panini / Sandwiches",
+          tacos: "Tacos",
+          burgers: "Burgers",
+          waffles: "Waffles",
+          smoothies: "Smoothies",
+          desserts: "Desserts",
+          icecream: "Ice cream",
+          moroccan: "Moroccan menu"
+        },
+        pasta_note: "Spaghetti · Tagliatelle · Penne · Fusilli",
+        sides_note: "Choose two sides: pilaf rice, sautéed vegetables, potatoes, cream pasta, aubergine caviar, fries or salad — 10 DH.",
+      },
+      ar: {
+        title: "قائمة الطعام — كوتشينا، مراكش",
+        description: "قائمة كوتشينا في حي الشرف بمراكش: الأطباق والمكونات والأسعار.",
+        topline: "كوتشينا · الشرف، مراكش",
+        nav_aria: "القائمة الرئيسية",
+        categories_label: "أقسام قائمة الطعام",
+        language_label: "اللغة",
+        nav_home: "الرئيسية",
+        nav_menu: "قائمة الطعام",
+        nav_contact: "اتصلوا بنا",
+        hero_eyebrow: "كوتشينا · الشرف، مراكش",
+        hero_title: "قائمة الطعام",
+        hero_intro: "اكتشفوا أطباق كوتشينا ومكوناتها وأسعارها.",
+        footer_location: "الشرف · مراكش، المغرب",
+        footer_home: "العودة إلى الموقع",
+        confirm_price: "السعر يحتاج إلى تأكيد",
+        photo_caption: "صورة حقيقية من كوتشينا",
+        groups: {
+          pasta: "المعكرونة",
+          starters_small: "مقبلات خفيفة",
+          starters: "المقبلات",
+          hot: "الأطباق الساخنة",
+          sides: "الإضافات",
+          sandwich: "بانيني / سندويتش",
+          tacos: "تاكوس",
+          burgers: "برغر",
+          waffles: "وافل",
+          smoothies: "سموذي",
+          desserts: "حلويات",
+          icecream: "مثلجات",
+          moroccan: "القائمة المغربية"
+        },
+        pasta_note: "سباغيتي · تاليياتيلي · بيني · فوسيلي",
+        sides_note: "اختاروا إضافتين: أرز بيلاف، خضار مشوحة، بطاطس، معكرونة بالكريمة، كافيار الباذنجان، بطاطس مقلية أو سلطة — 10 دراهم.",
+      }
+    };
+
+    const categories = [
+      {
+        id: "pasta", noteKey: "pasta_note", items: [
+          ["Bolognaise", "Sauce tomate, viande hachée, basilic, fromage, oignon, parmesan et olives noires.", 40],
+          ["Forestière", "Sauce blanche, poulet, champignons, fromage, parmesan et basilic.", 42],
+          ["Taponaise", "Sauce tomate, thon, oignons, olives noires et fromage.", 42],
+          ["Rigate", "Sauce tomate, aubergine, olives noires, oignon et basilic.", 30],
+          ["4 fromages", "Sauce blanche, fromage bleu, cheddar, edam, parmesan et basilic.", 40],
+          ["Fruits de mer", "Sauce blanche, crevettes, calamars, parmesan et basilic.", 50],
+          ["Du chef", "Sauce pesto, fruits de mer, chili et parmesan.", 50]
+        ]
+      },
+      {
+        id: "starters_small", items: [
+          ["Gambas à la plancha", "Gambas grillées à la plancha.", 60],
+          ["Nems fromage", "Nems au fromage.", 35],
+          ["Mozza stick", "Bâtonnets de mozzarella.", 40]
+        ]
+      },
+      {
+        id: "starters", items: [
+          ["Salade au thon", "Salade verte, tomate, oignon, thon, œuf, olives noires, fromage edam, pain et sauce cocktail.", 35],
+          ["César salade", "Salade verte, tomate, poulet César, parmesan, pain grillé et sauce César.", 35],
+          ["Crevettes avocat cocktail", "Salade verte, guacamole, tomate, oignon, crevettes, pain grillé et sauce cocktail.", 42],
+          ["Club sandwich", "Pain demi, salade verte, tomate, oignon, cornichon, poulet César, œuf, fromage, dinde fumée et sauce tartare.", 45]
+        ]
+      },
+      {
+        id: "hot", items: [
+          ["Émincé de poulet à la crème de champignons", "Poulet émincé servi avec une sauce crémeuse aux champignons.", 45],
+          ["Poulet pané à l’américaine", "Poulet pané à l’américaine.", 50],
+          ["Mixte grillé à la plancha", "Saucisse, viande hachée, bœuf et blanc de poulet.", 50],
+          ["Fruits de mer friture", "Seiche, calamars et crevettes.", 60],
+          ["Poulet thaï au lait de coco", "Poulet thaï au lait de coco, accompagné de riz basmati.", 65],
+          ["Paella espagnole (1 pax)", "Paella espagnole, portion individuelle.", 45],
+          ["Filet de poisson", "Retour de pêche. Le prix n’est pas lisible sur la photo du menu.", null]
+        ]
+      },
+      {
+        id: "sandwich", items: [
+          ["Panini / Sandwich au thon", "Panini ou sandwich au thon.", 30],
+          ["Panini / Sandwich au poulet", "Panini ou sandwich au poulet.", 30],
+          ["Panini / Sandwich viande hachée", "Panini ou sandwich à la viande hachée.", 32],
+          ["Panini / Sandwich saucisse", "Panini ou sandwich à la saucisse.", 32],
+          ["Panini / Sandwich fromage", "Panini ou sandwich au fromage.", 28],
+          ["Panini / Sandwich royale", "Panini ou sandwich royal.", 35]
+        ]
+      },
+      {
+        id: "tacos", items: [
+          ["Tacos poulet", "Tacos garni au poulet.", 35],
+          ["Tacos viande hachée", "Tacos garni à la viande hachée.", 40],
+          ["Tacos saucisse", "Tacos garni à la saucisse.", 40],
+          ["Tacos mixte", "Tacos avec garniture mixte.", 45],
+          ["Tacos royale", "Tacos royal.", 50]
+        ]
+      },
+      {
+        id: "burgers", items: [
+          ["Classic Cheese Burger", "Burger classique au fromage.", 40],
+          ["Chicken Burger", "Burger au poulet.", 40],
+          ["Big Burger", "Big burger. Les détails de composition sont peu lisibles sur la photo.", 50],
+          ["Mexicain Burger", "Burger mexicain.", 45],
+          ["Royal Burger", "Burger royal.", 65]
+        ]
+      },
+      {
+        id: "waffles", items: [
+          ["Chicken Panini", "Salade, tomate, oignon, frites et sauce au choix.", 40],
+          ["Fried Chicken", "Poulet frit. Les détails de composition sont peu lisibles sur la photo.", 40],
+          ["Mixte grillé", "Garniture mixte. Les détails de composition sont peu lisibles sur la photo.", 50],
+          ["Royal", "Garniture royale. Les détails de composition sont peu lisibles sur la photo.", 60]
+        ]
+      },
+      {
+        id: "smoothies", items: [
+          ["Milk shake vanille", "Milk-shake à la vanille.", 18],
+          ["Milk shake Oreo", "Milk-shake Oreo.", 20],
+          ["Mangue", "Smoothie à la mangue.", 30],
+          ["Fraise", "Smoothie à la fraise.", 30],
+          ["Framboise", "Smoothie à la framboise.", 30],
+          ["Mojito", "Citron et menthe.", 18],
+          ["Fruit de passion", "Smoothie au fruit de la passion.", 30]
+        ]
+      },
+      {
+        id: "desserts", items: [
+          ["Salade de fruits", "Salade de fruits frais.", 15],
+          ["Mousse d’avocat aux fruits secs", "Mousse d’avocat aux fruits secs.", 30],
+          ["Brownies aux noix", "Brownie aux noix.", 15]
+        ]
+      },
+      {
+        id: "icecream", items: [
+          ["Glace vanille", "Parfum vanille.", 15],
+          ["Glace mangue", "Parfum mangue.", 15],
+          ["Glace fraise", "Parfum fraise.", 15],
+          ["Glace framboise", "Parfum framboise.", 15],
+          ["Glace citron", "Parfum citron.", 15]
+        ]
+      },
+      {
+        id: "moroccan", items: [
+          ["Tajine bœuf aux pruneaux", "Tajine de bœuf aux pruneaux.", 40],
+          ["Tajine poulet citron", "Tajine de poulet au citron.", 35],
+          ["Tanjia (1 pax)", "Tanjia, portion individuelle.", 45],
+          ["Tajine kefta au bœuf et aux œufs", "Tajine de kefta au bœuf et aux œufs.", 35]
+        ]
+      }
+    ];
+
+    const languageButtons = document.querySelectorAll(".language-button");
+    const content = document.querySelector("#menu-content");
+    const categoryNavigation = document.querySelector("#category-nav");
+    function renderMenu(language) {
+      const messages = text[language];
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+      document.title = messages.title;
+      document.querySelector('meta[name="description"]').setAttribute("content", messages.description);
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = messages[element.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        element.setAttribute("aria-label", messages[element.dataset.i18nAriaLabel]);
+      });
+      languageButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+
+      categoryNavigation.replaceChildren();
+      categories.forEach((category) => {
+        const link = document.createElement("a");
+        link.href = "#" + category.id;
+        link.textContent = messages.groups[category.id];
+        categoryNavigation.append(link);
+      });
+
+      content.replaceChildren();
+      categories.forEach((category) => {
+        const section = document.createElement("section");
+        section.className = "category";
+        section.id = category.id;
+        const heading = document.createElement("div");
+        heading.className = "category-heading";
+        const title = document.createElement("h2");
+        title.textContent = messages.groups[category.id];
+        heading.append(title);
+        if (category.noteKey) {
+          const note = document.createElement("p");
+          note.textContent = messages[category.noteKey];
+          heading.append(note);
+        }
+        section.append(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "dish-grid";
+        category.items.forEach(([name, description, price, image]) => {
+          const card = document.createElement("article");
+          card.className = image ? "dish-card" : "dish-card no-photo";
+          if (image) {
+            const photoContainer = document.createElement("div");
+            photoContainer.className = "dish-photo";
+            const photo = document.createElement("img");
+            photo.src = image;
+            photo.alt = "Photo réelle Cucina : " + name;
+            photo.loading = "lazy";
+            const photoCaption = document.createElement("span");
+            photoCaption.className = "photo-caption";
+            photoCaption.textContent = messages.photo_caption;
+            photoContainer.append(photo, photoCaption);
+            card.append(photoContainer);
+          }
+          const copy = document.createElement("div");
+          copy.className = "dish-copy";
+          const row = document.createElement("div");
+          row.className = "dish-title-row";
+          const dishName = document.createElement("h3");
+          dishName.textContent = name;
+          const dishPrice = document.createElement("span");
+          dishPrice.className = "price";
+          dishPrice.textContent = price === null ? messages.confirm_price : price + " DH";
+          const details = document.createElement("p");
+          details.textContent = description;
+          row.append(dishName, dishPrice);
+          copy.append(row, details);
+          card.append(copy);
+          grid.append(card);
+        });
+        section.append(grid);
+        content.append(section);
+      });
+
+      const sides = document.createElement("p");
+      sides.className = "extra-list";
+      const label = document.createElement("strong");
+      label.textContent = messages.groups.sides + " — ";
+      sides.append(label, messages.sides_note);
+      content.querySelector("#hot").after(sides);
+
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => renderMenu(button.dataset.language));
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    renderMenu("fr");
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+  </script>
+</body>
+</html>
